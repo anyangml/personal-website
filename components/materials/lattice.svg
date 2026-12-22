@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="16  -44 630 532">
+  <defs>
+    <radialGradient id="gold" cx=".33" cy=".24" r=".77">
+      <stop stop-color="#fffde6"/><stop offset=".24" stop-color="#ffe7aa"/><stop offset=".5" stop-color="#eab858"/><stop offset=".8" stop-color="#a55815"/><stop offset=".93" stop-color="#84431e"/><stop offset="1" stop-color="#f6d37f"/>
+    </radialGradient>
+    <radialGradient id="carbon" cx=".33" cy=".24" r=".77">
+      <stop stop-color="#e9e1d2"/><stop offset=".21" stop-color="#818189"/><stop offset=".52" stop-color="#393942"/><stop offset=".86" stop-color="#0d0e11"/><stop offset="1" stop-color="#575662"/>
+    </radialGradient>
+  </defs>
+  <g stroke="#8b7a62" stroke-width="3.2">
+<circle cx="585" cy="224" r="24" fill="url(#gold)" stroke="#a96b1f" stroke-width="1"/>
+<path d="M469 258L585 224"/>
+<circle cx="469" cy="258" r="19" fill="url(#carbon)" stroke="#28242a" stroke-width="1"/>
+<path d="M585 114L585 224"/>
+<circle cx="585" cy="114" r="19" fill="url(#carbon)" stroke="#28242a" stroke-width="1"/>
+<path d="M524 303L585 224"/>
+<circle cx="524" cy="303" r="19" fill="url(#carbon)" stroke="#28242a" stroke-width="1"/>
+<path d="M353 292L469 258"/>
+<circle cx="353" cy="292" r="25" fill="url(#gold)" stroke="#a96b1f" stroke-width="1"/>
+<path d="M469 148L469 258"/>
+<path d="M469 148L585 114"/>
+<circle cx="469" cy="148" r="25" fill="url(#gold)" stroke="#a96b1f" stroke-width="1"/>
+<path d="M585 4L585 114"/>
+<circle cx="585" cy="4" r="25" fill="url(#gold)" stroke="#a96b1f" stroke-width="1"/>
+<path d="M408 337L469 258"/>
+<path d="M408 337L524 303"/>
+<circle cx="408" cy="337" r="25" fill="url(#gold)" stroke="#a96b1f" stroke-width="1"/>
+<path d="M524 193L585 114"/>
+<path d="M524 193L524 303"/>
+<circle cx="524" cy="193" r="26" fill="url(#gold)" stroke="#a96b1f" stroke-width="1"/>
+<path d="M237 326L353 292"/>
+<circle cx="237" cy="326" r="20" fill="url(#carbon)" stroke="#28242a" stroke-width="1"/>
+<path d="M353 182L353 292"/>
+<path d="M353 182L469 148"/>
+<circle cx="353" cy="182" r="20" fill="url(#carbon)" stroke="#28242a" stroke-width="1"/>
+<path d="M469 38L469 148"/>
+<path d="M469 38L585 4"/>
+<circle cx="469" cy="38" r="20" fill="url(#carbon)" stroke="#28242a" stroke-width="1"/>
+<path d="M292 371L353 292"/>
+<path d="M292 371L408 337"/>
+<circle cx="292" cy="371" r="20" fill="url(#carbon)" stroke="#28242a" stroke-width="1"/>
+<path d="M408 227L469 148"/>
+<path d="M408 227L408 337"/>
+<path d="M408 227L524 193"/>
+<circle cx="408" cy="227" r="20" fill="url(#carbon)" stroke="#28242a" stroke-width="1"/>
+<path d="M524 83L585 4"/>
+<path d="M524 83L524 193"/>
+<circle cx="524" cy="83" r="20" fill="url(#carbon)" stroke="#28242a" stroke-width="1"/>
+<path d="M121 360L237 326"/>
+<circle cx="121" cy="360" r="26" fill="url(#gold)" stroke="#a96b1f" stroke-width="1"/>
+<path d="M237 216L237 326"/>
+<path d="M237 216L353 182"/>
+<circle cx="237" cy="216" r="26" fill="url(#gold)" stroke="#a96b1f" stroke-width="1"/>
+<path d="M353 72L353 182"/>
+<path d="M353 72L469 38"/>
+<circle cx="353" cy="72" r="26" fill="url(#gold)" stroke="#a96b1f" stroke-width="1"/>
+<path d="M176 405L237 326"/>
+<path d="M176 405L292 371"/>
+<circle cx="176" cy="405" r="26" fill="url(#gold)" stroke="#a96b1f" stroke-width="1"/>
+<path d="M292 261L353 182"/>
+<path d="M292 261L292 371"/>
+<path d="M292 261L408 227"/>
+<circle cx="292" cy="261" r="26" fill="url(#gold)" stroke="#a96b1f" stroke-width="1"/>
+<path d="M408 117L469 38"/>
+<path d="M408 117L408 227"/>
+<path d="M408 117L524 83"/>
+<circle cx="408" cy="117" r="26" fill="url(#gold)" stroke="#a96b1f" stroke-width="1"/>
+<path d="M121 250L121 360"/>
+<path d="M121 250L237 216"/>
+<circle cx="121" cy="250" r="20" fill="url(#carbon)" stroke="#28242a" stroke-width="1"/>
+<path d="M237 106L237 216"/>
+<path d="M237 106L353 72"/>
+<circle cx="237" cy="106" r="21" fill="url(#carbon)" stroke="#28242a" stroke-width="1"/>
+<path d="M60 439L121 360"/>
+<path d="M60 439L176 405"/>
+<circle cx="60" cy="439" r="21" fill="url(#carbon)" stroke="#28242a" stroke-width="1"/>
+<path d="M176 295L237 216"/>
+<path d="M176 295L176 405"/>
+<path d="M176 295L292 261"/>
+<circle cx="176" cy="295" r="21" fill="url(#carbon)" stroke="#28242a" stroke-width="1"/>
+<path d="M292 151L353 72"/>
+<path d="M292 151L292 261"/>
+<path d="M292 151L408 117"/>
+<circle cx="292" cy="151" r="21" fill="url(#carbon)" stroke="#28242a" stroke-width="1"/>
+<path d="M121 140L121 250"/>
+<path d="M121 140L237 106"/>
+<circle cx="121" cy="140" r="27" fill="url(#gold)" stroke="#a96b1f" stroke-width="1"/>
+<path d="M60 329L121 250"/>
+<path d="M60 329L60 439"/>
+<path d="M60 329L176 295"/>
+<circle cx="60" cy="329" r="27" fill="url(#gold)" stroke="#a96b1f" stroke-width="1"/>
+<path d="M176 185L237 106"/>
+<path d="M176 185L176 295"/>
+<path d="M176 185L292 151"/>
+<circle cx="176" cy="185" r="27" fill="url(#gold)" stroke="#a96b1f" stroke-width="1"/>
+<path d="M60 219L121 140"/>
+<path d="M60 219L60 329"/>
+<path d="M60 219L176 185"/>
+<circle cx="60" cy="219" r="22" fill="url(#carbon)" stroke="#28242a" stroke-width="1"/>
+  </g>
+</svg>

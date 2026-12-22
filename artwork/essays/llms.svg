@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="1296" viewBox="0 0 960 1296">
+  <title>A Brief History of Modern LLMs by Anyang Peng</title>
+  <rect width="960" height="1296" fill="#e5bb71"/>
+  <g fill="#19191c">
+    <text x="89" y="114" font-size="50" font-family="Arial,Helvetica,sans-serif" letter-spacing="-.8">Anyang Peng</text>
+    <text font-size="166" font-family="Georgia,'Times New Roman',serif" letter-spacing="-.026em" word-spacing=".03em">
+      <tspan x="83" y="316">A Brief</tspan>
+      <tspan x="86" y="484" font-style="italic">History of</tspan>
+      <tspan x="86" y="652">Modern</tspan>
+      <tspan x="86" y="820">LLMs</tspan>
+    </text>
+  </g>
+  <g fill="none" stroke="#19191c" stroke-width="6" stroke-linejoin="round">
+    <path d="M820 727l344 172 -552 276 -344 -172Z"/>
+    <path d="M800 753l344 172 -552 276 -344 -172Z"/>
+    <path d="M780 779l344 172 -552 276 -344 -172Z"/>
+    <path d="M760 805l344 172 -552 276 -344 -172Z"/>
+    <path d="M740 831l344 172 -552 276 -344 -172Z"/>
+    <path d="M720 857l344 172 -552 276 -344 -172Z"/>
+    <path d="M700 883l344 172 -552 276 -344 -172Z"/>
+    <path d="M680 909l344 172 -552 276 -344 -172Z"/>
+    <path d="M660 935l344 172 -552 276 -344 -172Z"/>
+    <path d="M640 961l344 172 -552 276 -344 -172Z"/>
+    <path d="M620 987l344 172 -552 276 -344 -172Z"/>
+    <path d="M600 1013l344 172 -552 276 -344 -172Z"/>
+    <path d="M580 1039l344 172 -552 276 -344 -172Z"/>
+    <path d="M560 1065l344 172 -552 276 -344 -172Z"/>
+    <path d="M540 1091l344 172 -552 276 -344 -172Z"/>
+    <path d="M520 1117l344 172 -552 276 -344 -172Z"/>
+    <path d="M500 1143l344 172 -552 276 -344 -172Z"/>
+    <path d="M480 1169l344 172 -552 276 -344 -172Z"/>
+    <path d="M460 1195l344 172 -552 276 -344 -172Z"/>
+    <path d="M440 1221l344 172 -552 276 -344 -172Z"/>
+    <path d="M420 1247l344 172 -552 276 -344 -172Z"/>
+    <path d="M400 1273l344 172 -552 276 -344 -172Z"/>
+  </g>
+  <g>
+    <path fill="#020b14" opacity=".15" d="M0 0h27v1296H0Z"/>
+    <path stroke="#020b14" opacity=".4" stroke-width="3" d="M1 0v1296M25 0v1296"/>
+    <path stroke="#fffef0" opacity=".28" stroke-width="2" d="M5 0v1296M29 0v1296"/>
+    <path stroke="#020b14" opacity=".14" stroke-width="4" d="M21 0v1296M959 0v1296"/>
+  </g>
+</svg>

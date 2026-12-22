@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="1296" viewBox="0 0 960 1296">
+  <title>Modeling Oil Blends by Anyang Peng</title>
+  <rect width="960" height="1296" fill="#b7c5d7"/>
+  <g fill="#222e43">
+    <text x="89" y="114" font-size="50" font-family="Arial,Helvetica,sans-serif" letter-spacing="-.8">Anyang Peng</text>
+    <text font-size="172" font-family="Georgia,'Times New Roman',serif" letter-spacing="-.026em" word-spacing=".03em">
+      <tspan x="86" y="318">Modeling</tspan>
+      <tspan x="86" y="499" font-style="italic">Oil Blends</tspan>
+    </text>
+  </g>
+  <g fill="none" stroke="#222e43" stroke-width="6">
+    <path d="M-8 925C420 938 505 598 968 582"/>
+    <path d="M-8 937C420 949 505 627 968 611"/>
+    <path d="M-8 949C420 960 505 656 968 640"/>
+    <path d="M-8 961C420 971 505 685 968 669"/>
+    <path d="M-8 973C420 982 505 714 968 698"/>
+    <path d="M-8 985C420 993 505 743 968 727"/>
+    <path d="M-8 997C420 1004 505 772 968 756"/>
+    <path d="M-8 1009C420 1015 505 801 968 785"/>
+    <path d="M-8 1021C420 1026 505 830 968 814"/>
+    <path d="M-8 1033C420 1037 505 859 968 843"/>
+    <path d="M-8 1045C420 1048 505 888 968 872"/>
+    <path d="M-8 1057C420 1059 505 917 968 901"/>
+    <path d="M-8 1069C420 1070 505 946 968 930"/>
+    <path d="M-8 1081C420 1081 505 975 968 959"/>
+    <path d="M-8 1093C420 1092 505 1004 968 988"/>
+    <path d="M-8 1105C420 1103 505 1033 968 1017"/>
+    <path d="M-8 1117C420 1114 505 1062 968 1046"/>
+    <path d="M-8 1129C420 1125 505 1091 968 1075"/>
+    <path d="M-8 1141C420 1136 505 1120 968 1104"/>
+    <path d="M-8 1153C420 1147 505 1149 968 1133"/>
+    <path d="M-8 1165C420 1158 505 1178 968 1162"/>
+    <path d="M-8 1177C420 1169 505 1207 968 1191"/>
+    <path d="M-8 1189C420 1180 505 1236 968 1220"/>
+    <path d="M-8 1201C420 1191 505 1265 968 1249"/>
+    <path d="M-8 1213C420 1202 505 1294 968 1278"/>
+  </g>
+  <g>
+    <path fill="#020b14" opacity=".15" d="M0 0h27v1296H0Z"/>
+    <path stroke="#020b14" opacity=".4" stroke-width="3" d="M1 0v1296M25 0v1296"/>
+    <path stroke="#fffef0" opacity=".28" stroke-width="2" d="M5 0v1296M29 0v1296"/>
+    <path stroke="#020b14" opacity=".14" stroke-width="4" d="M21 0v1296M959 0v1296"/>
+  </g>
+</svg>

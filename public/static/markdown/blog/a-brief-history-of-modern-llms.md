@@ -1,6 +1,6 @@
 # A Brief History of Modern LLMs
 
-## 📅 Timeline of Major LLM Releases
+## Timeline of Major LLM Releases
 
 ```mermaid
 gantt

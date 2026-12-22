@@ -13,7 +13,7 @@ export const updatesData: Update[] = [
     id: 1,
     date: 'Jul 2025',
     title: 'ZCZ Award',
-    description: `We received the <a href="http://www.zcz-award.org.cn/index/shows?catid=6&id=39" target="_blank" rel="noopener noreferrer">ZCZ Award</a>, which honors teams and individuals who have made significant breakthroughs in fundamental research, cutting-edge technologies, and application innovations in artificial intelligence.`,
+    description: `We received the <a href="http://www.zcz-award.org.cn/index/shows?catid=6&id=39" target="_blank" rel="noopener noreferrer">ZCZ Award</a>, which honors teams and individuals who have made significant breakthroughs in AI research, technology, and applications.`,
     image: getResourcePath('/static/images/updates/zcz.jpg'),
   },
   {
