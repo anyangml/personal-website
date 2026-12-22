@@ -83,7 +83,7 @@
   gap: .45rem 1.25rem;
   padding-block: 1.15rem 1.5rem;
 }
-.cv-project a, .cv-more {
+.cv-project a, .cv-more, .cv-publication-summary a {
   display: inline-flex;
   gap: .45rem;
   align-items: center;
@@ -92,7 +92,7 @@
   font-weight: 520;
   font-size: .96rem;
 }
-.cv-project a:hover, .cv-more:hover, .cv-authors button:hover { text-decoration: underline; text-underline-offset: .24em; }
+.cv-project a:hover, .cv-more:hover, .cv-authors button:hover, .cv-publication-summary a:hover { text-decoration: underline; text-underline-offset: .24em; }
 .cv-project p { grid-column: 1 / -1; max-width: 63ch; line-height: 1.62; }
 .cv-updates { font: 470 clamp(1.8rem, 2.3vw, 2.5rem)/1.15 var(--display); letter-spacing: -.03em; margin: 2.25rem 0 1rem; }
 .cv-update summary { grid-template: auto / 7rem 1fr auto; gap: 1rem; padding-block: 1rem; }
@@ -101,7 +101,8 @@
 .cv-news img { width: 100%; height: auto; margin-top: 1.25rem; }
 
 #publications { min-height: calc(100svh - var(--header-height) - var(--space) - 1.75rem); }
-.cv-papers-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.cv-papers-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: .55rem; }
+.cv-publication-summary { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0 .75rem; color: var(--muted); font-size: .95rem; margin-bottom: .85rem; }
 .cv-search {
   display: flex;
   gap: .64rem;
@@ -121,7 +122,7 @@
 .cv-paper a svg { margin: .1em 0 0 auto; flex-shrink: 0; color: var(--accent); }
 .cv-paper a:hover svg, .cv-project a:hover svg { transform: translate(2px, -2px); }
 .cv-authors { margin-block: .55rem .36rem; line-height: 1.65; }
-.cv-authors strong { color: var(--fg); font-weight: 600; }
+.cv-authors strong { color: var(--fg); font-weight: 600; white-space: nowrap; }
 .cv-authors button { margin-left: .8em; color: var(--accent); }
 .cv-citation { display: flex; gap: .4rem 1.2rem; flex-wrap: wrap; font-variant-numeric: tabular-nums; }
 .cv-more { min-height: 48px; }

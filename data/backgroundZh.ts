@@ -59,11 +59,11 @@ export const updatesZh: Record<number, Pick<Update, 'title' | 'description'>> = 
   },
   2: {
     title: '发布 DPA-3',
-    description: 'DPA-3 是一个采用消息传递架构的原子间势模型，能在跨学科的数据集上联合训练，覆盖多种化学和材料体系。发布时，DPA-3 在 <a href="https://matbench-discovery.materialsproject.org/" target="_blank" rel="noopener noreferrer">Matbench Discovery 挑战赛</a>中排名第二，仅次于 Meta 的一个规模大得多的模型。详见<a href="https://arxiv.org/abs/2506.01686" target="_blank" rel="noopener noreferrer">预印本</a>。',
+    description: 'DPA-3 是一个采用消息传递架构的原子间势模型，能在跨学科的数据集上联合训练，覆盖多种化学和材料体系。发布时，DPA-3 在 <a href="https://matbench-discovery.materialsproject.org/" target="_blank" rel="noopener noreferrer">Matbench Discovery 挑战赛</a>中排名第二，仅次于 Meta 的一个规模大得多的模型。详见<a href="https://doi.org/10.1038/s41524-026-02146-2" target="_blank" rel="noopener noreferrer">正式发表的论文</a>。',
   },
   3: {
     title: '发布 LAMBench',
-    description: '我们发布了 LAMBench，一个面向原子大模型的模块化自动评测平台。详见<a href="https://arxiv.org/abs/2504.19578" target="_blank" rel="noopener noreferrer">预印本</a>。',
+    description: '我们发布了 LAMBench，一个面向原子大模型的模块化自动评测平台。详见<a href="https://doi.org/10.1038/s41524-025-01929-3" target="_blank" rel="noopener noreferrer">正式发表的论文</a>。',
   },
   4: {
     title: 'OpenLAM 挑战赛收官',

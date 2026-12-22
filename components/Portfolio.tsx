@@ -4,10 +4,13 @@ import { EDUCATION, EXPERIENCE, PUBLICATIONS, type Publication } from '../data/p
 import { educationZh, experienceZh, updatesZh } from '../data/backgroundZh'
 import { research } from '../data/research'
 import { updatesData } from '../data/updates'
+import { scholar } from './Contact'
 import './portfolio.css'
 
 type Language = { zh: boolean }
 const paperLimit = 4
+const preprints = PUBLICATIONS.filter(item => item.journal === 'Preprint').length
+const journalArticles = PUBLICATIONS.length - preprints
 
 const chapters = [
   ['about', 'About me', '关于我'],
@@ -131,8 +134,8 @@ function Research({ zh }: Language) {
 function Paper({ item, zh }: Language & { item: Publication }) {
   const [all, setAll] = useState(false)
   const long = item.authors.length > 4
+  const position = item.authors.indexOf('Anyang Peng')
   const authors = !all && long ? item.authors.slice(0, 3) : item.authors
-  const remaining = item.authors.length - authors.length
   return (
     <li className="cv-item cv-paper">
       <a target="_blank" rel="noreferrer" href={item.link} lang="en">
@@ -143,11 +146,13 @@ function Paper({ item, zh }: Language & { item: Publication }) {
           {authors.map((author, i) => (
             <span key={i}>{i > 0 && ', '}{author === 'Anyang Peng' ? <strong>{author}</strong> : author.trim()}</span>
           ))}
+          {!all && long && position >= 3 && <>{position === 3 ? ', ' : ', …, '}<strong>Anyang Peng</strong></>}
+          {!all && long && position !== item.authors.length - 1 && ', …'}
         </span>
         {long && <button aria-expanded={all} onClick={() => setAll(!all)}>
           {all
             ? (zh ? '收起' : 'Show fewer')
-            : (zh ? '另有 ' + remaining + ' 位作者' : '+ ' + remaining + ' authors')}
+            : (zh ? '全部 ' + item.authors.length + ' 位作者' : 'All ' + item.authors.length + ' authors')}
         </button>}
       </div>
       <div className="cv-citation">
@@ -164,7 +169,7 @@ function Publications({ zh }: Language) {
   const input = useRef<HTMLInputElement>(null)
   const query = search.trim().toLowerCase()
   const papers = query ? PUBLICATIONS.filter(paper =>
-    [paper.title, paper.journal, paper.date, ...paper.authors, paper.journal === 'Preprint' ? '预印本' : '']
+    [paper.title, paper.project, paper.journal, paper.date, paper.link, ...paper.authors, paper.journal === 'Preprint' ? '预印本' : '']
       .join(' ').toLowerCase().includes(query)
   ) : all ? PUBLICATIONS : PUBLICATIONS.slice(0, paperLimit)
 
@@ -182,6 +187,12 @@ function Publications({ zh }: Language) {
             input.current?.focus()
           }}><X size={18} /></button>}
         </div>
+      </div>
+      <div className="cv-publication-summary">
+        <span>{zh
+          ? journalArticles + ' 篇期刊论文 · ' + preprints + ' 篇预印本'
+          : journalArticles + ' journal articles · ' + preprints + ' preprints'}</span>
+        <a href={scholar} target="_blank" rel="noreferrer">Google Scholar <ArrowUpRight size={16} aria-hidden /></a>
       </div>
       <ul id="cv-papers">{papers.map(item => <Paper key={item.link} item={item} zh={zh} />)}</ul>
       <p role="status" className="cv-results">

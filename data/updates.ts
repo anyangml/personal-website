@@ -20,14 +20,14 @@ export const updatesData: Update[] = [
     id: 2,
     date: 'Jun 2025',
     title: 'DPA-3 Release',
-    description: `We've released the latest version of DPA-3, an advanced interatomic potential built on a message passing architecture. As a large atomistic model (LAM), DPA-3 is designed to integrate and train on datasets spanning multiple scientific disciplines, capturing a wide range of chemical and materials systems. DPA-3 placed second in the <a href="https://matbench-discovery.materialsproject.org/" target="_blank" rel="noopener noreferrer">Matbench Discovery Challenge</a>, outperformed only by a significantly larger model developed by Meta. Details can be found in our <a href="https://arxiv.org/abs/2506.01686" target="_blank" rel="noopener noreferrer">preprint</a>.`,
+    description: `We've released the latest version of DPA-3, an advanced interatomic potential built on a message passing architecture. As a large atomistic model (LAM), DPA-3 is designed to integrate and train on datasets spanning multiple scientific disciplines, capturing a wide range of chemical and materials systems. DPA-3 placed second in the <a href="https://matbench-discovery.materialsproject.org/" target="_blank" rel="noopener noreferrer">Matbench Discovery Challenge</a>, outperformed only by a significantly larger model developed by Meta. Details can be found in our <a href="https://doi.org/10.1038/s41524-026-02146-2" target="_blank" rel="noopener noreferrer">published paper</a>.`,
     image: getResourcePath('/static/images/updates/DPA3-matbench.png'),
   },
   {
     id: 3,
     date: 'May 2025',
     title: 'LAMBench Release',
-    description: `We've released LAMBench, a comprehensive, fully automated, and highly modular benchmark platform for evaluating large atomistic models. Details can be found in our <a href="https://arxiv.org/abs/2504.19578" target="_blank" rel="noopener noreferrer">preprint</a>.`,
+    description: `We've released LAMBench, a comprehensive, fully automated, and highly modular benchmark platform for evaluating large atomistic models. Details can be found in our <a href="https://doi.org/10.1038/s41524-025-01929-3" target="_blank" rel="noopener noreferrer">published paper</a>.`,
     image: getResourcePath('/static/images/updates/LAMBench.png'),
   },
   {

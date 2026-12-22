@@ -8,7 +8,7 @@ import './interviews.css'
 export const email = 'anyangpeng.nu@gmail.com'
 export const linkedIn = 'https://www.linkedin.com/in/anyangpeng/'
 const gitHub = 'https://github.com/anyangml'
-const scholar = 'https://scholar.google.com/citations?user=pDRtjREAAAAJ&hl=en&oi=ao'
+export const scholar = 'https://scholar.google.com/citations?user=pDRtjREAAAAJ&hl=en&sortby=pubdate'
 
 export function Socials({ zh }: { zh: boolean }) {
   return <div className="socials">
