@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>万物从哪来 · 国民经济三维地图</title>
+<script src="language-start.js?v=51"></script>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="atlas.css?v=48">
+<link rel="stylesheet" href="products.css?v=51">
+<link rel="stylesheet" href="library.css?v=48">
+<link rel="stylesheet" href="connections.css?v=48">
+<link rel="stylesheet" href="city.css?v=48">
+<link rel="stylesheet" href="shop.css?v=48">
+<link rel="stylesheet" href="site.css?v=48">
+<link rel="stylesheet" href="language.css?v=51">
+<link rel="stylesheet" href="economy.css?v=48">
+<link rel="stylesheet" href="payments.css?v=49">
+</head>
+<body>
+<main id="atlas">
+  <div id="scene">
+    <canvas id="view" aria-label="国民经济三维地图。点击门类或放大，探索各行业与上下游。"></canvas>
+    <svg id="tethers" aria-hidden="true"></svg>
+    <svg id="paths" aria-hidden="true"></svg>
+    <div id="pinsOnMap"></div>
+    <nav id="locality" aria-label="地图位置" hidden></nav>
+    <div id="shopPreview" hidden></div>
+    <nav id="siteDock" aria-label="按交付物查看往来" hidden></nav>
+    <button id="firstSite" data-site-open="dairy" hidden>走进乳品厂<i data-i="arrow"></i></button>
+    <div id="markers"></div>
+    <div id="context"></div>
+    <div id="productHead" hidden></div>
+    <div id="productModes" hidden></div>
+    <div id="productHint" hidden></div>
+    <div id="follow" hidden></div>
+    <nav id="chainTrail" aria-label="已展开路线" hidden></nav>
+    <div id="mapTools" aria-label="网络缩放" class="glass" hidden></div>
+    <div id="branchNote" role="status" hidden></div>
+    <nav id="shelf" aria-label="核心产品供应链"></nav>
+    <header>
+      <button id="home" title="返回全景">
+        <svg width="38" height="40" viewBox="0 0 38 40" fill="none" aria-hidden="true">
+          <path d="M19 1 37 11 19 21 1 11Z" fill="#217960"/><path d="M1 14 17.6 23.3V39L1 29.7Z" fill="#195147"/><path d="M20.5 23.3 37 14V29.7L20.5 39Z" fill="#36a784"/><path d="m10 6 18 10v8" stroke="#f5e2a6" stroke-width="3"/>
+        </svg>
+        <span>万物从哪来</span>
+      </button>
+      <p id="tip">20 个门类 · 97 个大类　点连线或放大探索。</p>
+    </header>
+    <nav id="atlasNav" aria-label="探索工具">
+    <button id="stories" title="打开品类库（/）" aria-keyshortcuts="/" class="glass" aria-haspopup="dialog"><i data-i="search"></i>品类库</button>
+    <button id="directory" class="glass" aria-haspopup="dialog"><i data-i="tree"></i>行业目录</button>
+    <button id="guide" aria-label="读图指南" class="glass" aria-haspopup="dialog"><i data-i="book"></i>读图指南</button>
+    <button id="language" class="language" data-language>EN</button>
+    </nav>
+    <nav id="ecModes" aria-label="观察模式"></nav>
+    <div id="ecLegend" hidden></div>
+    <div id="toolbox" class="glass">
+      <button data-zoom="1.25" title="放大" aria-label="放大"><i data-i="plus"></i></button>
+      <button data-zoom="0.8" title="缩小" aria-label="缩小"><i data-i="minus"></i></button>
+      <button id="refit" title="恢复视角" aria-label="恢复视角"><i data-i="target"></i></button>
+    </div>
+    <div id="hint"><i data-i="mouse"></i>拖动平移 · 滚轮缩放 · 右键旋转</div>
+    <nav id="routes" aria-label="地图导航" class="glass"></nav>
+    <div id="brief" role="tooltip" hidden></div>
+    <span id="status" hidden>浏览器未启用 WebGL 2。可从行业目录选择门类，阅读上下游和案例。</span>
+  </div>
+  <aside id="panel" aria-label="产品与产业解读" hidden>
+    <div id="ecReport" hidden></div>
+    <div class="panel-top">
+      <div id="level"></div>
+      <div class="line"><h2 id="chapter"></h2><button id="close" title="回到全景" aria-label="回到全景"><i data-i="x"></i></button></div>
+      <div id="views" role="group" aria-label="查看角度"></div>
+    </div>
+    <div id="article"></div>
+  </aside>
+</main>
+<dialog id="help">
+  <div class="line"><h2>怎样读这张地图</h2><button class="language" data-language>EN</button><button id="dismiss" aria-label="关闭"><i data-i="x"></i></button></div>
+  <h3>先看全景，再进一座工厂</h3>
+  <p>全景中的 20 处地标对应 GB/T 4754—2017 的 20 个门类。试着放大「C 制造业」，在 31 个大类中找到「14 食品」，就能走进一家乳品厂。每个大类都有一个代表场景。</p>
+  <h3>箭头指向接收方</h3>
+  <p>点一条线看双方交付什么。全景先画 29 条示例，选中门类可看更多。缩进大类后还能追踪同一门类内的供需。颜色区分实物、服务和公共协作，资金可能沿相反方向流动。</p>
+  <p>场景布局、建筑大小和 157 条教学示例都不衡量真实产地、交易额或依赖强度。国标提供行业归属。量化行业间的交易，还需查阅<a target="_blank" rel="noopener" href="https://www.stats.gov.cn/zs/tjws/tjfx/202301/t20230101_1903477.html">投入产出表</a>。</p>
+  <h3>切换观察模式</h3>
+  <p>规模比较行业增加值。选品类后切到分配，点「跟着钱走」看一笔钱付给谁，再切换到税前损益。收款按行业数据推演，同一笔钱会多次转手。单笔净利未知。竞争展示企业和市场份额。</p>
+  <h3>找产品或公司</h3>
+  <p>按 / 打开品类库。试着搜「酸奶」或 yogurt，点「直达场所」里的乳品厂看酸奶生产线，也可以点产品卡片看整条供应链。切换语言会保留当前视角和搜索词。</p>
+  <p>点「品类库」，按门类、大类、中类、小类展开，或搜品名、别名、拼音和行业代码。每个品类按一项主要经济活动归类，点开即可看供应链。点场所旁的 +，在原图展开相接的路线。绿色代表实物，蓝色虚线是服务，橙色是设备，紫色是资金。服务箭头指向接受服务的一方。深绿色标签标出多条路线共用的场所。点节点或连线打开解说。鲜奶和手机另有售价拆解案例。「行业目录」能查国标四级代码，切换 GICS 可了解上市公司的分类方式。</p>
+  <h3>把两件东西连起来</h3>
+  <p>在产品图下方点「找联系」，选另一个品类，沿途的供应链会一起展开。上方的图标记录已展开的路线，点图标可以聚焦。选准星再看全图。两个品类可能共用设备、场所或服务，沿途的箭头才表示交付方向。</p>
+  <h3>移动与缩放</h3>
+  <p>在地图上拖动平移，右键拖动旋转，用滚轮或双指缩放。点门类进入街区，再点大类看产品。带箭头的标签指向画面以外的场所，点一下就能跟过去。准星能重新框住整条路线，产品名旁的 × 只清除高亮。选择「链条图」可以按工序顺序阅读。</p>
+  <p>点建筑走进场所，底部切换产品，左右两侧看投入和交付。同一招牌可以对应多种货物，点数量查看逐项清单。点对方的招牌能直接过去，选「往来地图」能看到这些伙伴的位置。没有收录到路线的内容单独标为「行业举例」。同一场景可以容纳多条生产线，每条路线保留对应的行业代码。</p>
+  <p>在「F 批发零售」里进入「52 零售」，点社区超市的冷柜选鲜奶，或点「门店运转」看谁在送货。多条路线可以共用一家示例门店。地图的 829 个业务节点分布在 535 处示例场景中，生活区把 50 个消费节点按用途分为 10 组。生活区不计入国标门类。街区里可以隐藏招牌，观察建筑、设备和货物，再点建筑查看业务。设备比例和街区位置用于教学。</p>
+  <small>行业英文名称为便于学习的译名，分类以国标中文原文和代码为准。</small>
+  <small>跨路线连接展示可能的分工，不代表特定企业的交易。三维引擎使用 <a href="vendor/THREE-LICENSE.txt" target="_blank" rel="noopener">Three.js</a>。</small>
+</dialog>
+<dialog id="trips" aria-labelledby="libTitle">
+  <div class="libTop">
+    <div class="libIntro"><h2 id="libTitle">品类库</h2><span id="libTotal"></span></div>
+    <div class="libSearch">
+      <i data-i="search"></i>
+      <input type="search" id="libInput" aria-label="搜索产品、场所、行业、拼音或代码" placeholder="搜产品、场所、行业、拼音或代码" autocomplete="off" maxlength="80" spellcheck="false">
+      <button id="libClear" type="button" aria-label="清除搜索" hidden><i data-i="x"></i></button>
+    </div>
+    <button class="language" data-language>EN</button><button id="endTrips" aria-label="关闭品类库"><i data-i="x"></i></button>
+  </div>
+  <div class="libBody">
+    <nav class="libTree" aria-label="按行业筛选">
+      <div class="libRailLabel">按行业展开 <span>GB/T 4754—2017</span></div>
+      <div id="libTreeRows"></div>
+      <button id="libApply"></button>
+      <button class="libCatalog" data-catalog-scope="">查看完整行业目录<i data-i="arrow"></i></button>
+    </nav>
+    <section class="libMain" aria-label="供应链示例">
+      <div class="libTools">
+        <button id="libToggle" aria-expanded="false" aria-controls="libTreeRows"><i data-i="tree"></i>按行业展开</button>
+        <nav id="libPath" aria-label="所选行业"></nav>
+        <strong id="libCount" aria-live="polite"></strong>
+        <button id="libReset">重置</button>
+      </div>
+      <div id="libSuggestions"></div>
+      <div id="libCards"></div>
+      <div class="libFoot">按主要生产或服务活动归类，仅列出有路线的分支。图中场所和交付路线为示意。</div>
+    </section>
+  </div>
+</dialog>
+<dialog id="catalog">
+  <div class="line"><h2>行业目录</h2><button class="language" data-language>EN</button><button id="exitCatalog" aria-label="关闭目录"><i data-i="x"></i></button></div>
+  <div class="switch"><button id="gb" aria-pressed="true">国标 · 经济活动</button><button id="gics" aria-pressed="false">GICS · 公司</button></div>
+  <div id="finder"><input id="lookup" type="search" placeholder="搜行业、代码或商品，如牛奶、手机、3973" aria-label="查找行业或代码"><div id="crumbs"></div></div>
+  <div id="tree"></div>
+</dialog>
+<script src="vendor/three.min.js"></script>
+<script src="farm.js"></script>
+<script src="tech.js"></script>
+<script src="trade.js"></script>
+<script src="industries.js?v=48"></script>
+<script src="gb-detail.js"></script>
+<script src="content.js?v=48"></script>
+<script src="network.js?v=48"></script>
+<script src="examples.js?v=48"></script>
+<script src="landmarks-industry.js?v=48"></script>
+<script src="landmarks-social.js?v=48"></script>
+<script src="sites-production.js?v=48"></script>
+<script src="sites-services.js?v=48"></script>
+<script src="products.js?v=48"></script>
+<script src="product-art.js?v=48"></script>
+<script src="cargo-art.js?v=48"></script>
+<script src="food-models.js?v=48"></script>
+<script src="chain-models.js?v=48"></script>
+<script src="retail-art.js?v=48"></script>
+<script src="dairy-works.js?v=48"></script>
+<script src="workshop-art.js?v=48"></script>
+<script src="world.js?v=48"></script>
+<script src="atlas.js?v=48"></script>
+<script src="catalog.js?v=48"></script>
+<script src="library-materials.js?v=48"></script>
+<script src="library-industry.js?v=48"></script>
+<script src="library-services.js?v=48"></script>
+<script src="library-components.js?v=48"></script>
+<script src="library-extra.js?v=48"></script>
+<script src="library-data.js?v=48"></script>
+<script src="phonetics.js?v=48"></script>
+<script src="en-classification.js?v=48"></script>
+<script src="en-examples.js?v=48"></script>
+<script src="en-context.js?v=48"></script>
+<script src="en-library.js?v=48"></script>
+<script src="en-stories.js?v=48"></script>
+<script src="en-detail.js?v=48"></script>
+<script src="en-ui.js?v=49"></script>
+<script src="language.js?v=51"></script>
+<script src="library-search.js?v=48"></script>
+<script src="library-thumbs.js?v=48"></script>
+<script src="library-ui.js?v=48"></script>
+<script src="joins.js?v=48"></script>
+<script src="flow-types.js?v=48"></script>
+<script src="route-links.js?v=48"></script>
+<script src="expansion.js?v=48"></script>
+<script src="paths.js?v=48"></script>
+<script src="geography.js?v=48"></script>
+<script src="retail-plan.js?v=48"></script>
+<script src="retail-icons.js?v=48"></script>
+<script src="shop-view.js?v=48"></script>
+<script src="site-plan.js?v=48"></script>
+<script src="industry-icons.js?v=48"></script>
+<script src="city-plan.js?v=48"></script>
+<script src="site-context.js?v=48"></script>
+<script src="site-book.js?v=48"></script>
+<script src="site-art.js?v=48"></script>
+<script src="art-machines.js?v=48"></script>
+<script src="art-rural.js?v=48"></script>
+<script src="art-shops.js?v=48"></script>
+<script src="art-process.js?v=48"></script>
+<script src="art-services.js?v=48"></script>
+<script src="art-transit.js?v=48"></script>
+<script src="art-public.js?v=48"></script>
+<script src="site-view.js?v=48"></script>
+<script src="site-labels.js?v=48"></script>
+<script src="plot-art.js?v=48"></script>
+<script src="city-meshes.js?v=48"></script>
+<script src="map-callouts.js?v=48"></script>
+<script src="city-labels.js?v=48"></script>
+<script src="city.js?v=49"></script>
+<script src="chain-map.js?v=48"></script>
+<script src="navigation.js?v=48"></script>
+<script src="product-view.js?v=49"></script>
+<script src="econ-tables.js?v=48"></script>
+<script src="econ-industry.js?v=48"></script>
+<script src="econ-other.js?v=48"></script>
+<script src="econ-players.js?v=48"></script>
+<script src="econ-profiles.js?v=48"></script>
+<script src="econ-data.js?v=48"></script>
+<script src="econ-view.js?v=48"></script>
+<script src="pay-io.js?v=48"></script>
+<script src="pay-through.js?v=48"></script>
+<script src="pay-fine.js?v=48"></script>
+<script src="pay-margins.js?v=48"></script>
+<script src="pay-firms.js?v=48"></script>
+<script src="pay-services.js?v=48"></script>
+<script src="pay-rates.js?v=48"></script>
+<script src="pay-model.js?v=48"></script>
+<script src="pay-view.js?v=49"></script>
+<script src="pay-map.js?v=49"></script>
+<script src="econ-map.js?v=48"></script>
+<script src="explorer.js?v=48"></script>
+<script src="language-view.js?v=51"></script>
+</body>
+</html>

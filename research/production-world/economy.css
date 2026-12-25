@@ -1,0 +1,167 @@
+/* Controls stay in the scene, while all long-form material uses the original
+   reading pane. The bottom sheet shares the atlas breakpoints. */
+#ecModes,#ecLegend{position:absolute;display:flex;align-items:center;justify-content:center;gap:3px;background:#fffffbf7;border:1px solid #fff9;box-shadow:0 3px 12px #17372d21;border-radius:25px;z-index:7;padding:4px;white-space:nowrap;left:50%;transform:translateX(-50%);top:23px}
+#ecModes button,#ecLegend button{display:flex;align-items:center;justify-content:center;gap:5px;color:#35574e;line-height:1.25;border-radius:20px;padding:8px 12px;font-size:14px;font-weight:650}
+#ecModes button:hover,#ecLegend button:hover{background:#e8f3ef}
+#ecModes button[aria-pressed=true]{background:var(--tone);color:white}
+#ecModes button:disabled,#ecLegend button:disabled{opacity:.38;cursor:default}
+#ecLegend{top:73px;color:var(--ec);font-size:12px;line-height:1.4;font-weight:650;padding:6px 12px;gap:7px;max-width:98%;border-radius:16px}
+#ecLegend>div{display:flex;gap:1px}
+#ecLegend button{font-size:12px;color:inherit;padding:4px 7px}
+#ecLegend>button{background:color-mix(in srgb,var(--ec) 9%,white)}
+#ecLegend button[aria-pressed=true]{background:var(--ec);color:white}
+#scene:not([data-lens=base]) :is(#firstSite,#tip,#productModes,#productHint,#follow,#shelf,#hint),#scene:not([data-lens=base])[data-page=world] #routes,
+#scene:not([data-lens=base]) #locality{display:none!important}
+#scene:not([data-lens=base])[data-page=story] #ecModes{left:auto;right:82px;transform:none;top:16px}
+#scene:not([data-lens=base]) #chainTrail{top:111px}
+#scene[data-lens=base][data-page=story] #ecModes{top:70px;left:auto;right:22px;transform:none}
+#scene[data-lens=base][data-page=story] #ecModes button{padding:5px 10px;font-size:12px}
+#scene[data-lens=base][data-page=story] #ecModes svg{display:none}
+#scene[data-lens=base][data-page=story].merged #ecModes{top:109px}
+#scene[data-lens=base][data-page=world] #firstSite{top:72px;left:36px;height:34px;font-size:12px}
+#scene[data-lens=base][data-page=world] #tip{display:none}
+#scene:not([data-lens=base]) .tag,#scene:not([data-lens=base]) .blockTag:has(.ecMark){display:grid;grid-template-columns:auto minmax(0,auto);padding:4px 8px 4px 5px;column-gap:5px;row-gap:0;line-height:1.12;border-radius:13px;white-space:nowrap}
+#scene:not([data-lens=base]) .tag b,#scene:not([data-lens=base]) .blockTag:has(.ecMark) b{grid-row:1/3;background:var(--ec);color:white}
+#scene:not([data-lens=base]) .tag span{display:block;max-width:108px;overflow:hidden;text-overflow:ellipsis}
+#scene:not([data-lens=base]) .ecMark{font-weight:750;color:var(--ec);font-size:11px;line-height:1.25;text-align:left;grid-column:2}
+#scene:not([data-lens=base]) .ecMark.ecNegative,.ecLoss{color:#b43c2e}
+#scene:not([data-lens=base]) :is(.tag,.blockTag):is(:focus-visible,:hover,.current,.lit) .ecMark{color:#fff5c5}
+#scene:not([data-lens=base]) .mapStop .placeName small{font-weight:700}
+#scene:not([data-lens=base])[data-page=story] #mapTools{bottom:16px}
+#scene:not([data-lens=base]) #paths .transfer.payment .stream{stroke-width:3;stroke-dasharray:none}
+#panel.ecActive>.panel-top,#panel.ecActive>#article{display:none}
+#ecReport{min-height:0;display:flex;flex-direction:column;overflow:hidden;flex:1;--ecMist:color-mix(in srgb,var(--ec) 8%,#fff)}
+.ecTop{display:flex;align-items:center;justify-content:space-between;padding:21px 24px 16px;gap:6px;border-bottom:1px solid #d9e5df}
+.ecTop h2{font-size:23px;line-height:1.23;letter-spacing:-.02em;overflow-wrap:anywhere}
+.ecTop button{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#e9f1ec}
+#ecScroll{min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;flex:1;padding:0 23px 46px;line-height:1.5;font-variant-numeric:tabular-nums}
+#ecScroll> :first-child{margin-top:16px}
+#ecScroll h3{line-height:1.35;font-size:17px;margin:19px 0 9px}
+.ecCap{font-size:12px;color:var(--ec);font-weight:680;line-height:1.4;margin:6px 0}
+.ecNote{color:#4e6862;font-size:13px;line-height:1.6;margin:8px 0}
+.ecCard{margin:14px 0;padding:15px 16px;border:1px solid #d8e5df;border-radius:16px;background:white}
+.ecCard.ecFocus{background:var(--ecMist);border:1px solid color-mix(in srgb,var(--ec) 19%,white)}
+.ecCard>.ecCap:first-child{margin-top:0}
+#ecScroll .ecCard>.ecCap+h3{margin-top:7px}
+.ecNum{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 7px;margin:8px 0}
+.ecNum b{font-size:30px;line-height:1.28;color:var(--ec);letter-spacing:-.025em;overflow-wrap:anywhere}
+.ecNum small{font-size:14px;color:var(--ec)}
+.ecTrend{margin-left:auto;background:#dff3eb;color:#15684a;border-radius:16px;padding:3px 8px;font-weight:700;font-style:normal;font-size:12px}
+.ecTrend.fall{color:#923f34;background:#f9e1dd}
+.ecSrc{font-size:12px;color:#3b655e;display:block;width:fit-content;margin:8px 0 0;text-decoration:underline;text-decoration-color:#9bafa8;line-height:1.5;overflow-wrap:anywhere}
+.ecSpark{display:grid;grid-template-columns:repeat(4,1fr);align-items:end;gap:6px;text-align:center;font-size:11px;margin:17px 0}
+.ecSpark i{display:block;margin:3px 4px;background:var(--ec);opacity:.48;border-radius:4px 4px 1px 1px}
+.ecSpark div.ecPick i{opacity:1}
+.ecStack{display:flex;overflow:hidden;border-radius:6px;height:18px;gap:2px;margin:13px 0}
+.ecStack i{flex-shrink:1}
+.ecPart{display:flex;align-items:center;gap:8px;font-size:13px;padding:4px 0}
+.ecPart i{flex:none;width:10px;height:10px;border-radius:3px}
+.ecPart span,.ecSample span{flex:1;text-align:left}
+.ecPieRow{display:flex;align-items:center;gap:16px;margin:17px 0}
+.ecPieRow strong{font-size:22px}
+.ecPie{display:grid;place-items:center;flex:none;width:104px;height:104px;border-radius:50%;background:conic-gradient(var(--ec) var(--share),#dcd5e8 0)}
+.ecPie b{display:grid;place-items:center;width:76px;height:76px;border-radius:50%;background:#fff;font-size:16px;color:var(--ec)}
+.ecBarRow{width:100%;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(25px,1fr) minmax(70px,auto);align-items:center;gap:8px;text-align:left;line-height:1.38;padding:8px 3px;font-size:12px;border-bottom:1px solid #e8eee9}
+.ecBarRow>i{height:9px;background:#e4eeec;border-radius:3px;overflow:hidden}
+.ecBarRow>i>b{display:block;height:100%;border-radius:3px}
+.ecBarRow>strong{text-align:right;min-width:64px}
+.ecBarRow.chosen,.ecLink,.ecSample:hover,.ecGrid button:hover,button.ecBarRow:hover,.ecTop button:hover{background:var(--ecMist);color:var(--ec)}
+.ecLink,.ecSample{font-size:13px;display:flex;justify-content:space-between;width:100%;gap:10px;align-items:center;padding:9px 11px;border-radius:11px;font-weight:650;margin:8px 0}
+.ecLink:hover{box-shadow:inset 0 0 0 1px var(--ec)}
+.ecSample{margin:2px 0;padding:6px}
+.ecSample b{color:var(--ec)}
+.ecGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:9px 0}
+.ecGrid button{display:flex;flex-direction:column;gap:3px;align-items:center;padding:9px 5px;line-height:1.3;justify-content:center;border:1px solid #dce6df;border-radius:12px;font-size:12px}
+#ecScroll summary{cursor:pointer;font-size:13px;color:var(--ec);font-weight:650;padding:11px 0}
+.ecBadge{display:inline-block;padding:4px 8px;margin:2px;border-radius:7px;font-size:12px;color:var(--ec);background:#fff;border:1px solid #ded8ea}
+@container(max-width:1150px){
+ #ecModes{left:39%}
+ #scene #ecModes button{font-size:13px;padding:7px 10px}
+ #scene #ecModes svg{display:none}
+}
+@container(max-width:985px){
+ #scene #ecModes{left:43%;top:17px}
+ #scene #atlasNav :is(#stories,#directory,#guide){font-size:0;gap:0;padding:0 11px;height:38px}
+ #scene #atlasNav{top:17px;gap:6px}
+ #scene #home{font-size:21px}
+ #scene[data-lens=base][data-page=world] #firstSite{display:none}
+ #scene:not([data-lens=base])[data-page=story] #ecModes{right:72px;left:auto}
+ #ecLegend{top:65px}
+ #scene[data-lens=base][data-page=story] #ecModes{left:unset;top:auto;bottom:95px;right:15px}
+}
+@container(max-width:790px){
+ #scene #ecModes,#scene:not([data-lens=base])[data-page=story] #ecModes{left:50%;transform:translateX(-50%);right:auto;top:56px}
+ #scene #ecModes button{font-size:12px;padding:6px 10px}
+ #scene #ecLegend{top:94px;white-space:normal;font-size:11px;text-align:center;border-radius:12px;line-height:1.18;gap:4px;padding:4px 8px;width:max-content}
+ #scene #ecLegend button{font-size:11px;padding:4px}
+ #scene #atlasNav{top:10px}
+ #scene[data-lens=base]:not([data-page=story]) #ecModes{top:auto;bottom:72px}
+ #scene[data-lens=base][data-page=world] #ecModes{top:55px;bottom:auto}
+ #scene[data-lens=base][data-page=site] #ecModes{top:55px;bottom:auto}
+ #scene[data-lens=base][data-page=story] #ecModes{bottom:74px;left:50%;right:auto;transform:translateX(-50%);top:auto}
+ #scene:not([data-lens=base]) #chainTrail{top:136px}
+ #scene:not([data-lens=base]) .tag span{max-width:68px}
+ #scene:not([data-lens=base]) .tag{font-size:11px}
+ #scene:not([data-lens=base]) .ecMark{font-size:10px}
+}
+@container(max-width:510px){
+ #scene #ecModes button{font-size:11px;padding:6px 8px}
+ #scene #atlasNav :is(#stories,#directory,#guide){padding:0 8px;height:33px}
+ #scene:not([data-lens=base]) .tag b{display:none}
+ #scene:not([data-lens=base]) .tag{display:flex;flex-direction:column;font-size:10px;padding:3px 5px;border-radius:7px}
+ #scene:not([data-lens=base]) .tag span{max-width:58px}
+ #scene:not([data-lens=base]) .ecMark{font-size:9px}
+ #scene[data-lens=base][data-page=story] #ecModes{bottom:68px}
+}
+@media(max-width:760px),(max-height:540px){
+ .ecTop{padding:8px 16px;min-height:50px}
+ .ecTop h2{font-size:17px}
+ .ecTop .ecCap{font-size:11px;margin:0 0 2px}
+ #ecScroll{padding:0 16px 30px}
+ .ecCard{margin:10px 0;padding:12px 14px}
+ .ecNum b{font-size:24px}
+ .ecNote{font-size:12px}
+ #ecScroll h3{font-size:15px}
+}
+.ecPayment{display:flex;width:100%;justify-content:space-between;gap:7px;align-items:center;text-align:left;font-size:13px;padding:9px 7px;border-radius:9px}
+.ecPayment b{color:var(--ec)}
+.ecPayment[aria-pressed=true],.ecPayment:hover{background:var(--ecMist)}
+.ecSample small{display:block;margin-top:3px;font-weight:450;font-size:11px;color:#536863;line-height:1.35}
+.libCardTitle em.ecTag{background:color-mix(in srgb,var(--ec) 9%,white);color:var(--ec)}
+#scene .transfer[data-ec-bill]{cursor:pointer}
+#scene .transfer[data-ec-bill].related .stream{stroke-width:5}
+#scene .transfer[data-ec-bill].related .underlay{stroke:#ffe59b;stroke-width:10}
+#scene .transfer[data-ec-bill] text{fill:#78450c}
+@container(min-width:791px){
+ #scene[data-page=story][data-lens=base] #ecModes{left:auto;right:82px;top:16px;bottom:auto;transform:none}
+ #scene[data-page=story][data-lens=base] #ecModes button{padding:8px 12px;font-size:14px}
+ #scene[data-page=story][data-lens=base] #ecModes svg{display:block}
+ #scene[data-page=story][data-lens=base] #productModes{top:68px;right:17px}
+ #scene[data-page=story][data-lens=base] #productModes button{padding:5px 10px;font-size:12px}
+ #scene[data-page=story][data-lens=base] #productHint{max-width:50%;top:70px}
+ #scene[data-page=story][data-lens=base] #chainTrail{top:108px}
+ #scene[data-page=story] #productHead{max-width:calc(100cqw - 455px)}
+ #scene[data-page=story] #productHead .productTitle{flex:1;min-width:0}
+}
+@container(min-width:791px) and (max-width:1150px){
+ #scene[data-page=story][data-lens=base] #ecModes button{padding:7px 10px;font-size:13px}
+ #scene[data-page=story][data-lens=base] #ecModes svg{display:none}
+ #scene[data-page=story] #productHead{max-width:calc(100cqw - 346px)}
+ #scene[data-page=story][data-lens=base] #productModes button{padding:5px 7px;font-size:11px}
+}
+#libMeasures[aria-pressed=true]{color:white;background:var(--ec)}
+#libMeasures{color:var(--ec);border:1px solid currentColor}
+@container(max-width:790px){
+ #scene #atlasNav :is(#stories,#directory) svg{display:block;width:17px;height:17px}
+ #scene:not([data-lens=base]) .lifeTag{display:none}
+ #scene[data-page=story][data-lens=base] #ecModes{bottom:94px;left:12px;right:auto;transform:none}
+ #scene[data-page=story][data-lens=base] #ecModes button{font-size:11px;padding:6px 8px}
+ #scene[data-page=story][data-lens=base]:has(#shelf[hidden]) #ecModes,body:has(#panel:not([hidden])) #scene[data-page=story][data-lens=base] #ecModes{bottom:10px}
+ #scene:not([data-lens=base]) #ecModes button{padding-inline:11px}
+}
+@container(max-width:354px){
+ #scene[data-page=story][data-lens=base] #ecModes{left:5px}
+ #scene[data-page=story][data-lens=base] #ecModes button{font-size:10px;padding:5px}
+ #scene #ecLegend button{padding:3px}
+ #scene #ecLegend{font-size:10px}
+}

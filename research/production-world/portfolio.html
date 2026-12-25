@@ -1,0 +1,31 @@
+<footer id="portfolio">
+  <a href="../#writing/where-things-come-from" data-language-link>
+    <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M17 10H3m6-6-6 6 6 6"/></svg>
+    <b>A<i>P</i>.</b> <span class="cn">返回文章</span><span class="en">Back to article</span>
+  </a>
+  <button type="button" id="share-view">
+    <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m7 13 6-6M5 8l-2 2a5 5 0 0 0 7 7l2-2M8 5l2-2a5 5 0 0 1 7 7l-2 2"/></svg>
+    <span aria-live="polite"><span class="cn">复制链接</span><span class="en">Copy link</span></span>
+  </button>
+</footer>
+<script>
+;(()=>{
+  const button=document.getElementById('share-view')
+  const status=button.querySelector('[aria-live]')
+  const initial=status.innerHTML
+  let timer
+  button.addEventListener('click',async()=>{
+    const en=document.documentElement.lang==='en'
+    const url=new URL(location.href)
+    url.searchParams.set('lang',en?'en':'zh')
+    try {
+      await navigator.clipboard.writeText(url.href)
+      status.textContent=en?'Link copied':'已复制'
+      clearTimeout(timer)
+      timer=setTimeout(()=>status.innerHTML=initial,2200)
+    } catch {
+      window.prompt(en?'Copy link':'复制链接',url.href)
+    }
+  })
+})()
+</script>

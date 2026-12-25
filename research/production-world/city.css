@@ -1,0 +1,136 @@
+#tethers,#pinsOnMap{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#tethers{z-index:1}
+#pinsOnMap{z-index:2}
+#scene.living #view{cursor:grab}
+#scene.living #view:active{cursor:grabbing}
+#scene.living #paths{overflow:visible}
+#scene.living.routeWorld #view{filter:saturate(.65) brightness(1.03)}
+#scene.living.routeWorld:after{display:block;z-index:0;background:linear-gradient(#e4f7f3de,#f3fff93b 28%,#dffff84a 78%,#b6e1ede8)}
+#scene.living.downTown:after{z-index:0;background:linear-gradient(#e6faf8f5,transparent 18%,transparent 81%,#b7e2ebce)}
+#scene.living #productHead,#scene.living #productHint{border-radius:25px;background:#fbfffbeb;padding:4px 12px 4px 5px;box-shadow:0 2px 13px #23453912}
+#scene.living #productHint{top:78px;padding:4px 12px}
+#scene.living #chainTrail{top:111px;max-width:calc(100% - 44px);background:#fcfffaf5}
+#scene.living #productHead .productTitle img{width:39px;height:39px}
+#scene.living #productHead .productTitle strong{font-size:20px}
+#scene.living :is(#productModes,#productHead,#productHint,#chainTrail,#mapTools,#follow,#shelf){z-index:5}
+#scene.living #markers{z-index:3}
+#scene.living #markers:empty{display:none}
+#scene.living #paths,#scene.living #tethers{z-index:2}
+#scene.living #view{transition:filter .28s}
+#scene.living #paths .transfer .underlay{stroke:#fff;stroke-width:6.5}
+#scene.living #paths .transfer .stream{stroke-width:2.7}
+#scene.living #paths .transfer.primary .stream{stroke-width:3.4}
+#scene.living #paths .transfer .cargo rect{fill:#fffcf5;stroke:#1d543324;stroke-width:1}
+#scene.living #paths .transfer:hover .cargo rect{fill:currentColor}
+#scene.living #paths .cargo text{font-size:11px}
+#scene.living .flowKey{gap:13px}
+#scene.living .legendUnit{font-size:12px}
+#scene.living.downTown #tip,#scene.living.downTown #hint{visibility:hidden}
+#locality{position:absolute;top:76px;left:26px;display:flex;gap:4px;align-items:center;border-radius:26px;font-size:12px;line-height:1.35;padding:4px 8px;z-index:4;background:#fcfffcf0;box-shadow:0 3px 14px #16414622}
+#locality button{display:flex;align-items:center;gap:4px;font-weight:650;padding:4px 6px;border-radius:19px}
+#locality button:hover{background:#d4f1e6}
+#locality span{font-weight:500;margin:0 6px;color:#396759}
+#scene.living.routeWorld #locality{top:auto;bottom:23px;left:50%;transform:translateX(-50%);white-space:nowrap}
+.geoTag,.mapStop{display:flex;align-items:center;justify-content:center;position:absolute;transform:translate(-50%,-50%);pointer-events:auto;white-space:nowrap;line-height:1.25;background:#fffefaed;border:1px solid #ffffffef;border-radius:22px;color:#143c36;font-size:12px;font-weight:620;box-shadow:0 2px 5px #0c403431,0 1px 2px #28483c1a}
+#locality .toggleNames{color:#175e4c;background:#dfefe6;flex:none}
+#locality .toggleNames:hover,#scene.quietLots #locality .toggleNames{background:#175e4c;color:white}
+#scene.quietLots #pinsOnMap [data-geo-lot]:not(:focus-visible){opacity:0;pointer-events:none}
+@container(max-width:530px){
+ #scene #locality:has(.toggleNames)>span{display:none}
+ #scene #locality:has(.toggleNames){gap:1px}
+}
+.geoTag{padding:3px 9px 3px 4px;gap:4px}
+.geoTag b{display:grid;place-items:center;background:#146656;color:#fff;border-radius:20px;width:20px;height:20px;font-size:10px}
+.geoTag.neighbor{opacity:.8}
+.geoTag:has(b:only-child){padding:3px}
+.geoTag.placeTag{padding:4px 8px}
+.geoTag.placeTag.hasProduct{background:#114d44;color:white;padding:2px 10px 2px 4px}
+.geoTag.hasProduct img,.geoTag.hasProduct>svg{background:#fffcf6;border-radius:50%}
+.geoTag small{font-size:10px;opacity:.88;display:block;text-align:left;font-weight:480;margin-top:2px}
+.geoTag.compactPlace:not(:hover):not(:focus-visible){padding:4px 8px;font-size:11.5px;line-height:1.25}
+.geoTag.compactPlace:not(:hover):not(:focus-visible) :is(img,svg,small){display:none}
+.geoTag.compactPlace:is(:hover,:focus-visible){z-index:6}
+.geoTag.iconOnly,.geoTag.iconOnly.hasProduct{padding:2px}
+.geoTag:hover,.geoTag.hasProduct:hover{color:#174637;background:#ffdf86;opacity:1;z-index:4}
+.geoTag.lifeTag{font-size:11px;padding:3px 8px;opacity:.96}
+.mapStop{gap:1px;box-shadow:0 2px 8px #0c332f30,0 0 0 1px #1b625943;background:#fffcf7}
+.placeName{display:flex;align-items:center;gap:4px;padding:1px 3px;border-radius:19px}
+.placeName img{flex:none;object-fit:contain}
+.placeName strong{font-size:12px;font-weight:655}
+.mapStop.joint{color:#fcfff9;background:#15594b}
+.mapStop.primaryPlace,.mapStop.chosen,.mapStop.tracing{color:#172f29;background:#ffe493;box-shadow:0 0 0 2px #fff,0 4px 11px #12433747}
+.mapStop .plusHere{border:1.5px solid white;color:white;background:#116451;border-radius:50%;width:19px;height:19px;flex:none;display:grid;place-items:center}
+.plusHere svg{stroke-width:2.5px}
+.mapStop:has(.placeName:hover){background:#176050;color:white;z-index:4}
+.plusHere:hover{background:#ffdb7a;color:#134435}
+.mapStop.petite strong{font-size:11px}
+.mapStop.petite .placeName{gap:2px;padding:0}
+.mapStop.petite .plusHere{width:17px;height:17px;margin-right:1px}
+#scene.living #productHint:empty{display:none}
+#scene.living :is(header,#guide,#stories,#directory,#hint,#routes,#toolbox){z-index:4}
+#scene.downTown header{background:#fafff9e0;padding:4px 10px;border-radius:25px}
+#scene.downTown #tip{display:none}
+@container(max-width:934px){
+ #scene.living #productHint{top:103px;width:max-content;max-width:98%;left:50%;transform:translateX(-50%);padding:2px 8px}
+ #scene.living #chainTrail{top:131px;max-width:97%}
+ #scene.living #productHead{top:6px;left:9px;padding:1px 8px 1px 4px;gap:6px}
+ #scene.living #productHead .productTitle strong{font-size:16px}
+ #scene.living #productModes{max-width:99%}
+ #scene.living #productModes button{font-size:12px;padding:7px 9px}
+ #scene.living .legendUnit{font-size:11px}
+ #scene.living #locality{top:60px;left:13px;font-size:11px}
+ #scene.living.routeWorld #locality{top:auto;bottom:16px;left:50%}
+}
+@container(max-width:759px){
+ #scene.living #productHint{top:91px}
+ #scene.living #chainTrail{top:117px}
+ #scene.living #productHead .productTitle img{width:33px;height:33px}
+ #scene.living #productHead .productTitle strong{max-width:calc(100cqw - 234px)}
+ #scene.living #productModes{top:48px}
+ #scene.living #productModes button{font-size:11.5px;padding:6px 7px}
+ #scene.living .flowKey{gap:8px}
+ #scene.living .geoTag{font-size:11px}
+ #scene.living #paths .cargo text{font-size:10px}
+ #scene.living.downTown header{padding:2px 5px}
+ #scene.living #locality{font-size:10px;max-width:97%;white-space:nowrap;overflow:auto;scrollbar-width:none;left:6px;padding:2px 4px}
+ #scene.living #locality button{padding:2px 4px}
+ #scene.living.routeWorld #locality{left:50%;width:max-content}
+ #scene.living.downTown #toolbox{display:flex;right:9px;bottom:86px;flex-direction:column;padding:3px}
+ #scene.living.downTown #toolbox button{width:29px;height:29px}
+}
+@container(max-width:360px){
+ #scene.living #productModes button{padding:6px 5px;font-size:11px}
+ #scene.living #productHead .productTitle strong{max-width:calc(100cqw - 186px)}
+}
+.geoTag.hasProduct small{color:#dcfcef}
+.geoTag.hasProduct:hover small{color:#215e4d}
+.clearGeo,.turnHere{display:grid;place-items:center;border-radius:50%;background:#e7f0ee;color:#1e5147}
+.clearGeo{width:24px;height:24px}
+.clearGeo:hover{background:#cce9df}
+.turnHere{background:#146052;color:white;pointer-events:none;width:17px;height:17px}
+.turnHere svg{stroke-width:2.5}
+#scene.routeWorld.living:has(#locality:not([hidden])) #view{filter:saturate(.97)}
+#scene.living #paths .transfer .parcelIcon{pointer-events:none}
+#scene.living:not(.routeWorld) #locality{top:68px}
+@container(max-width:759px){
+ #scene.living:not(.routeWorld) #locality{top:58px}
+ #scene.living #productHead .productTitle strong{max-width:calc(100cqw - 261px)}
+ #scene.living #productHead .productTitle:before{display:none}
+ #scene.living #productHead .homeward{display:none}
+}
+.mapStop .placeName>span{display:grid;gap:1px;justify-items:start}
+.mapStop .placeName small{font-size:9.5px;color:inherit;opacity:.78;font-weight:480}
+.mapStop.petite .placeName small{font-size:8.5px;line-height:1}
+.mapStop:not(.petite) .placeName small{letter-spacing:.04em}
+#scene.living.routeWorld:after{background:linear-gradient(#e4f7f3df,#f3fff950 32%,#dffff84f 76%,#b6e1edf0)}
+#scene.living #paths .cargo rect{stroke-width:1.2}
+#scene.living .mapStop.hoverDim{opacity:.48}
+#scene.living #paths .transfer.hoverDim{opacity:.15}
+#scene.living #paths .transfer.hoverBright{opacity:1}
+#scene.living #paths .transfer.hoverBright .stream{stroke-width:4}
+#scene.living #paths .transfer.hoverBright .cargo rect{fill:#fffff9}
+#scene.living .mapStop{transition:opacity .13s}
+#scene.living .mapStop.tracing::before{content:'';position:absolute;inset:-5px;box-shadow:0 0 0 3px #155c47;border-radius:26px;pointer-events:none}
+@container(max-width:759px){
+ #scene.living #productHead .productTitle strong{max-width:calc(100cqw - 207px)}
+}

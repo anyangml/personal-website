@@ -13,7 +13,10 @@ interface PostDetails {
 }
 
 export type MarkdownPost = PostDetails & { markdownFile: string }
-export type BlogPost = MarkdownPost | (PostDetails & { interactive: 'ai-in-materials-rd' })
+export type BlogPost = MarkdownPost | (PostDetails & {
+  interactive: 'ai-in-materials-rd' | 'where-things-come-from'
+  categoryZh: string
+})
 
 export const blogData: BlogPost[] = [
   {
@@ -58,11 +61,25 @@ export const blogData: BlogPost[] = [
     cover: getResourcePath('/static/images/essays/materials.webp'),
     title: 'AI in Materials R&D',
     category: 'Interactive map',
+    categoryZh: '英文交互图谱',
     summary: 'Who pays for a prediction, a lab test or a finished material? Explore 80 companies and research teams by what they deliver.',
     titleZh: 'AI 材料研发产业图谱',
     summaryZh: '从仿真预测到材料量产，客户为哪一步付费？在交互图谱里，探索 80 家企业和研究团队的分工与合作。',
     date: 'Dec 22, 2026',
     dateZh: '2026 年 12 月 22 日',
+  },
+  {
+    id: 5,
+    interactive: 'where-things-come-from',
+    cover: getResourcePath('/static/images/essays/supply.webp'),
+    title: 'Where Things Come From',
+    category: 'Interactive atlas',
+    categoryZh: '双语交互图谱',
+    summary: 'I wanted a map of the economy I could zoom into. One that shows how industries connect, where things come from, and where the money goes.',
+    titleZh: '万物从哪来',
+    summaryZh: '我一直想要一张可以缩放的经济地图。看看各行各业如何相连，身边的东西从哪里来，而我们花出去的钱，最终又去了哪里。',
+    date: 'Dec 25, 2026',
+    dateZh: '2026 年 12 月 25 日',
   },
 ]
 

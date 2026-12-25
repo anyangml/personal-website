@@ -97,7 +97,7 @@
   transform-origin: 50% 90%;
   transition: transform .65s var(--ease);
 }
-.edition [data-depth="3"] { visibility: hidden; }
+.edition .book:not([data-depth="0"], [data-depth="1"], [data-depth="2"]) { visibility: hidden; }
 .edition [data-depth="2"] { transform: rotate(10deg) translate(1%, -2%); }
 .edition [data-depth="1"] { z-index: 1; transform: rotate(5deg) translate(0, -1%); }
 .edition [data-depth="0"] { z-index: 2; }
@@ -123,8 +123,9 @@
   background: inherit;
 }
 body { --sheet: #f2efe8; }
-body:has(.essays a:nth-child(2)[data-active=true]) { --sheet: #e7e8ec; }
-body:has(.essays a:nth-child(3)[data-active=true]) { --sheet: #ece7df; }
+body:has(.essays a[data-entry="5"][data-active=true]) { --sheet: #e9efe9; }
+body:has(.essays a[data-entry="3"][data-active=true]) { --sheet: #e7e8ec; }
+body:has(.essays a[data-entry="2"][data-active=true]) { --sheet: #ece7df; }
 .masthead.writing { --bg: var(--sheet); }
 body:has(.essays a:is(:hover, :focus-visible)) .masthead.writing { transition: background-color .7s; }
 .essays { margin-top: 1.8rem; }

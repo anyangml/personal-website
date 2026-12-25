@@ -11,13 +11,19 @@ import { Contact, Interviews } from './components/Contact'
 
 const loadArticle = () => import('./components/Article')
 const Article = lazy(loadArticle)
-const loadAtlas = () => import('./components/materials/MaterialsMap')
-const MaterialsMap = lazy(loadAtlas)
+const loadMaterials = () => import('./components/materials/MaterialsMap')
+const loadSupply = () => import('./components/SupplyAtlas')
+const readers = {
+  'ai-in-materials-rd': { load: loadMaterials, View: lazy(loadMaterials) },
+  'where-things-come-from': { load: loadSupply, View: lazy(loadSupply) },
+}
 function preloadArticle(post: BlogPost) {
-  if ('interactive' in post) void loadAtlas()
+  if ('interactive' in post) void readers[post.interactive].load()
   else void loadArticle()
 }
 const aboutLinks = ['#about', '#experience', '#education', '#research', '#publications']
+// Preserve links to the earlier standalone preview.
+if (location.hash === '#projects') history.replaceState(history.state, '', '#writing/where-things-come-from')
 const pageFor = (hash: string) => aboutLinks.includes(hash) ? 'about'
   : blogData.some(item => articleHash(item) === hash) ? hash : 'home'
 
@@ -86,11 +92,31 @@ function Header({ page, zh, toggle }: { page: string, zh: boolean, toggle: () =>
 }
 
 function initialLanguage() {
+  const requested = new URLSearchParams(location.search).get('lang')
+  if (requested === 'zh' || requested === 'en') return requested === 'zh'
   try { return localStorage.getItem('ap-language') === 'zh' } catch { return false }
 }
 
 export default function App() {
   const [zh, setZh] = useState(initialLanguage)
+  useLayoutEffect(() => {
+    // Consume the atlas return language once so a later switch survives refresh.
+    const url = new URL(location.href)
+    const requested = url.searchParams.get('lang')
+    if (requested === 'zh' || requested === 'en') {
+      url.searchParams.delete('lang')
+      history.replaceState(history.state, '', url)
+    }
+    function restoreLanguage(event: PageTransitionEvent) {
+      if (!event.persisted) return
+      try {
+        const saved = localStorage.getItem('ap-language')
+        if (saved === 'zh' || saved === 'en') setZh(saved === 'zh')
+      } catch { /* Keep the restored language when storage is unavailable. */ }
+    }
+    window.addEventListener('pageshow', restoreLanguage)
+    return () => window.removeEventListener('pageshow', restoreLanguage)
+  }, [])
   const [paused, setPaused] = useState(() => matchMedia('(prefers-reduced-motion: reduce)').matches)
   const motion = { paused, toggleMotion: () => setPaused(value => !value) }
   useEffect(() => {
@@ -104,6 +130,7 @@ export default function App() {
   const { hash } = route
   const page = pageFor(hash)
   const post = blogData.find(item => articleHash(item) === hash)
+  const Interactive = post && 'interactive' in post ? readers[post.interactive].View : null
 
   function go(hash: string, push = true) {
     const jump = pageFor(hash) !== page
@@ -149,7 +176,7 @@ export default function App() {
       if (node.isConnected) window.scrollBy({ top: node.getBoundingClientRect().top - top, behavior: 'instant' })
       bookmark.current = null
     }
-    document.title = post ? post.title + ' — Anyang Peng' : page === 'about'
+    document.title = post ? (zh ? post.titleZh : post.title) + ' — Anyang Peng' : page === 'about'
       ? (zh ? '关于我' : 'About') + ' — Anyang Peng' : zh ? 'Anyang Peng · AI、科学与商业' : 'Anyang Peng — AI, Science & Business'
     try { localStorage.setItem('ap-language', zh ? 'zh' : 'en') } catch { /* Preference is optional. */ }
     // Animate the live page so the sticky navigation keeps receiving input.
@@ -194,9 +221,9 @@ export default function App() {
       <main id="main" tabIndex={-1}>
         {post ? (
           <Suspense fallback={<div className="wrap py-16 min-h-[100svh]" role="status">{zh ? '正在打开文章…' : 'Opening article…'}</div>}>
-            {'interactive' in post
-              ? <MaterialsMap post={post} zh={zh} />
-              : <Article post={post} zh={zh} />}
+            {'markdownFile' in post
+              ? <Article post={post} zh={zh} />
+              : Interactive && <Interactive post={post} zh={zh} />}
           </Suspense>
         ) : page === 'about' ? <Background zh={zh} /> : <>
             <Home zh={zh} preloadArticle={preloadArticle} {...motion} />

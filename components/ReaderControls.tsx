@@ -56,7 +56,7 @@ export function NextArticle({ post }: { post: BlogPost }) {
   return (
     <a className="reader-next" href={articleHash(next)}>
       <span>{zh ? '下一篇' : 'Next article'} <ArrowRight aria-hidden size={20} /></span>
-      <span lang="en">{next.title}</span>
+      <span lang={zh ? 'zh-CN' : 'en'}>{zh ? next.titleZh : next.title}</span>
     </a>
   )
 }

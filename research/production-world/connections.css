@@ -1,0 +1,172 @@
+/* The product map uses line shape and color for the kind of handoff. */
+#paths .transfer.service .stream{stroke-dasharray:7 5}
+#paths .transfer.equipment .stream{stroke-dasharray:13 4 2 4}
+#paths .transfer.payment .stream{stroke-dasharray:2 4}
+#paths .transfer:focus-visible .stream{stroke-width:6}
+#paths .stalled .stream{stroke-dasharray:3 7!important}
+.flowKey,.legendUnit,.prevStory,.sourcePath,.directCards button,.addRoute,.nodeFlow,.sharedRoutes button,.nodeFlow b,.optHeading{display:flex;align-items:center}
+.flowKey{gap:16px}
+.legendUnit{gap:4px;color:var(--paint);white-space:nowrap;font-size:13px;font-weight:600}
+.legendUnit i{width:20px;border-top:3px solid var(--paint)}
+.legendUnit.service i{border-top-style:dashed}
+.legendUnit.equipment i{border-top-style:double;border-top-width:4px}
+.legendUnit.payment i{border-top-style:dotted}
+.sourcePath{color:#2a5a54;font-weight:550;font-size:12px;max-width:270px;overflow:hidden;white-space:nowrap}
+#productHead{gap:12px;top:17px;left:20px}
+#productHead .prevStory{background:#ffffffd9;width:34px;height:34px;border-radius:50%;justify-content:center;transform:rotate(180deg);box-shadow:0 1px 7px #1046321a}
+#productHead .prevStory:hover{background:#d1ece2}
+#productHead .productTitle strong{font-size:clamp(19px,1.7vw,26px)}
+#productHead .productTitle:before{margin-right:5px}
+#productHint{top:73px;left:22px}
+#productModes{top:18px;right:21px}
+#productModes button{padding:8px 14px}
+#scene.merged #view{cursor:grab}
+#scene.merged #view:active{cursor:grabbing}
+#mapTools{position:absolute;left:21px;bottom:28px;z-index:5;display:flex;align-items:center;border-radius:26px;gap:2px;padding:4px}
+#mapTools button,.prevStory{display:grid;place-items:center;width:35px;height:35px;border-radius:50%}
+#mapTools button:hover{background:#e7f3ed}
+#chainTrail{position:absolute;z-index:5;top:102px;left:22px;max-width:calc(100% - 44px);display:flex;align-items:center;border-radius:20px;background:#ffffffc9;box-shadow:0 1px 6px #1a4a3c15;backdrop-filter:blur(8px);padding:3px;font-size:12px}
+.trailNames{display:flex;align-items:center;gap:2px;overflow:auto;scrollbar-width:none;overscroll-behavior:contain}
+#chainTrail button{display:flex;align-items:center;gap:4px;white-space:nowrap;border-radius:18px;padding:2px 8px;font-weight:560}
+#chainTrail button:hover{background:#d5eee3}
+.trailNames>svg{flex:none}
+.trailNames button:last-child{background:#e2f3ea;color:#106447}
+#chainTrail .trim{flex:none;padding:4px 9px;margin-left:3px;color:#355f59;font-size:12px}
+#branchNote{position:absolute;right:20px;bottom:24px;z-index:4;padding:9px 14px;background:#f5fffcdf;font-size:12px;max-width:min(280px,23vw);border-radius:14px;box-shadow:0 1px 8px #18463b12}
+.growDot{position:absolute;pointer-events:auto;transform:translate(-50%,-50%);display:grid;place-items:center;width:25px;height:25px;border-radius:50%;border:2px solid white;background:#116351;color:#fff;box-shadow:0 2px 5px #123b3a42;transition:background .15s,scale .15s;z-index:3;touch-action:manipulation}
+.growDot svg{stroke-width:2.8}
+.growDot.compact{width:21px;height:21px;border-width:1.6px}
+.growDot:after{content:"";position:absolute;inset:-4px;border-radius:50%}
+.growDot:hover,.growDot:focus-visible{background:#fbcd65;color:#114338;transform:translate(-50%,-50%) scale(1.18)}
+.station.joint:not(.faint):not(.broken) span{background:#105847;color:#fff;box-shadow:0 0 0 2px #f8ffed,0 2px 7px #14483947}
+.station.joint:not(.broken) b{background:#fece6d;color:#15392d}
+.station.tiny:not(:hover):not(:focus-visible) span{visibility:hidden}
+.station img,.nodeFlow img,.handover img{object-fit:contain}
+#shelf .libRelated{position:relative;min-width:80px;gap:6px}
+#shelf .libRelated i{display:grid;place-items:center;position:absolute;left:29px;top:0;width:15px;height:15px;background:#176858;color:#fff;border-radius:50%;box-shadow:0 0 0 1.5px #fff}
+#shelf .libRelated i svg{width:11px;height:11px;stroke-width:3px}
+.directCards,.branchChoices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:11px 0}
+.directCards button,.branchChoices button{min-width:0;justify-content:flex-start;gap:6px;font-size:13px;line-height:1.3;font-weight:600;text-align:left;padding:6px 8px;border:1px solid #dce9df;background:#fff;border-radius:13px}
+.directCards button>svg:last-child,.branchChoices button>svg:last-child{margin-left:auto;color:#116857}
+.directCards button:only-child,.branchChoices button:only-child{grid-column:1/-1}
+.directCards button:hover,.branchChoices button:hover,.sharedRoutes button:hover,.nodeFlow:hover{background:#e5f3ec}
+.optHeading{font-size:14px;gap:7px;font-weight:650}
+.optHeading span{font-size:11px;border-radius:10px;background:#e4efe7;padding:1px 7px}
+.nodeOptions{margin-bottom:16px}
+.nodeOptions details summary{font-size:12px;cursor:pointer;color:#276556}
+.addRoute>svg:last-child{background:#daf0e4;border-radius:50%;padding:2px;width:19px;height:19px}
+.sharedRoutes{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:14px}
+.sharedRoutes button{background:#e7f0e9;border-radius:18px;padding:3px 9px;gap:6px;font-size:13px}
+.nodeFlow{border-bottom:1px solid var(--line);text-align:left;width:100%;gap:9px;padding:6px 0;font-size:13px}
+.nodeFlow b{gap:4px;font-weight:600;color:var(--paint);margin-left:auto}
+.nodeFlow>svg{color:#639287}
+.handover .reach{display:grid;justify-items:center;gap:6px;min-width:30%;padding:10px;font-size:14px;flex:1}
+.transferBadge{display:grid;justify-items:center;flex:.9;gap:3px}
+.transferBadge>svg:nth-child(2){height:19px}
+.transferBadge small{font-size:12px}
+.dualFlow{background:#eef5f0;padding:13px;font-size:13px;line-height:2.4;border-radius:15px;margin-bottom:16px}
+.dualFlow .legendUnit{display:inline-flex;vertical-align:middle;margin-right:10px}
+#scene.merged #paths .transfer:not(.related) .cargo text{font-size:11px}
+#scene.merged #markers .secondary span{font-size:12px}
+#scene.merged #markers .mini span{font-size:10.5px}
+#scene[data-page=story] #paths,#scene[data-page=story] #markers{touch-action:none}
+@container (max-width:1060px){
+ #productHead{gap:8px;left:12px}
+ #productHead .homeward span{display:none}
+ #productHead .homeward svg{display:block}
+ #productModes{right:12px}
+ #productModes button{font-size:13px;padding:7px 11px}
+ #branchNote{bottom:88px;max-width:min(425px,66%);padding:6px 11px;line-height:1.3}
+ #shelf .libRelated{min-width:0}
+}
+@container (max-width:934px){
+ #scene #productModes{top:56px;left:50%;right:auto;transform:translateX(-50%);padding:3px;width:max-content}
+ #productHead{top:7px}
+ #productHint{top:102px;left:0;justify-content:center;width:100%;font-size:12px;line-height:1.4;padding:0 12px;text-align:center}
+ #chainTrail{top:127px;left:50%;transform:translateX(-50%);max-width:95%}
+ .legendUnit{font-size:12px}
+ #shelf .libRelated i{left:calc(50% + 7px);top:-2px}
+ #mapTools{left:10px;bottom:17px}
+ #mapTools button{width:28px;height:28px}
+ .flowKey{gap:12px}
+}
+@container (max-width:759px){
+ #scene #productModes{top:51px}
+ #productModes button{font-size:12px;padding:6px 9px}
+ #productHead .productTitle strong{max-width:calc(100cqw - 242px);font-size:16px}
+ #productHead .productTitle:before{margin-right:3px}
+ #productHint{top:94px;font-size:11px}
+ #chainTrail{top:117px;font-size:11px}
+ #chainTrail .trim{font-size:11px;padding:4px 6px}
+ #chainTrail button{padding:2px 6px}
+ #chainTrail img,#chainTrail .trailNames button>svg{width:19px;height:19px}
+ #mapTools{left:auto;right:10px;top:11px;bottom:auto;padding:2px;gap:0}
+ #mapTools button{width:26px;height:26px}
+ #mapTools svg{width:15px}
+ #branchNote{bottom:91px;max-width:94%;left:50%;transform:translateX(-50%);width:max-content;font-size:11px}
+ .legendUnit{font-size:11px;gap:3px}
+ .legendUnit i{width:14px;border-width:2px}
+ .legendUnit svg{width:13px}
+ .flowKey{gap:10px}
+ .sourcePath{font-size:10px;max-width:105px;text-overflow:ellipsis}
+ #scene.merged #markers .mini span{font-size:10px}
+ .growDot.compact{width:20px;height:20px}
+ #productHead .prevStory{width:29px;height:29px}
+ #shelf .libRelated{min-width:0;width:min(21vw,74px);gap:2px}
+ #shelf .libRelated span{max-width:100%;font-size:10px}
+ #shelf .libRelated i svg{width:10px;height:10px}
+}
+@container (max-width:370px){
+ #productHead .homeward{display:none}
+ #productHead .productTitle strong{max-width:calc(100cqw - 198px)}
+ .flowKey{gap:6px}
+}
+.expandKey{display:inline-flex;align-items:center;font-size:12px;color:#2c5e55;gap:5px;white-space:nowrap}
+.expandKey svg{color:white;background:#116351;border-radius:50%;padding:1px}
+#shelf .findLink{flex-direction:row;gap:6px;font-size:13px;border-radius:20px;padding:10px 13px;background:#dff3ec;color:#145747}
+#shelf .findLink:hover{background:#c2e9db}
+.trailNames>i,.linkPreview>i{display:block;background:#98b6ab;flex:none;height:3.5px;width:3.5px;border-radius:50%}
+#chainTrail .traceButton{flex:none;color:#166650;background:#e0f4ec;padding:5px 9px;margin-left:5px}
+#chainTrail .traceButton[aria-pressed=true]{color:white;background:#116351}
+#scene.traced .station.pathEnd span{color:#172e25;background:#ffda81;box-shadow:0 0 0 2px #fff,0 3px 6px #173d3440}
+#scene.traced .station.pathEnd:before{content:"";position:absolute;inset:2% -8% -7%;border:2px solid #fdf0ab;border-radius:50%;box-shadow:0 0 0 4px #fff6ac73,0 0 14px #ffffc3}
+#scene.traced .station.pathSite span{color:white;background:#115746}
+#scene.traced #paths.focused .transfer.related .underlay{stroke:#fff8d4;stroke-width:7}
+#scene.traced #paths.focused .transfer.related .stream{stroke-width:3.8}
+#scene.traced #paths.focused .transfer:not(.related){opacity:.24}
+#scene.traced .station.faint{background:#c0e3eb3d}
+.linkPreview svg{flex:none}
+@container(max-width:520px){
+ #chainTrail .trailNames button:not(:first-child):not(:last-child):not([aria-pressed=true]) span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ #chainTrail .trailNames button{gap:2px;padding:2px 4px}
+ #chainTrail .traceButton{padding:4px 6px}
+ #chainTrail .traceButton svg{display:none}
+}
+#chainTrail .trailNames button[aria-pressed=true]{background:#136452;color:white}
+.linkPreview{display:flex;align-items:center;gap:3px;overflow:hidden;mask-image:linear-gradient(to left,transparent,#000 18px);margin-right:-5px}
+#libSuggestions #libSolo{margin-left:auto}
+#libSuggestions #linkMode{background:#e7f7f0}
+#libSuggestions #linkMode[aria-pressed=true],#libSuggestions #linkMode:hover{background:#14594e;color:white}
+@container(max-width:940px){
+ #shelf .findLink{flex-direction:column;gap:4px;font-size:11px;min-width:0;width:auto;padding:9px}
+ #shelf .findLink svg{width:18px;height:18px}
+ .expandKey{font-size:11px;gap:3px}
+}
+@container(max-width:759px){
+ #shelf .libRelated{width:min(18vw,62px)}
+ #shelf .findLink,#shelf .searchAgain{padding:9px 7px}
+ #shelf:has(.searchAgain){gap:3px}
+ #shelf .libRelated span{font-size:10px}
+ #productHead .productTitle strong{white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+}
+@media(max-width:720px){
+ #libSuggestions:has(#linkMode) [data-query="汽车零件"]{display:none}
+}
+@container(max-width:359px){
+ #shelf:has(.searchAgain) .libRelated:last-child{display:none}
+ .flowKey:has(.legendUnit:nth-child(3)) .expandKey{display:none}
+}
+#scene.traced #paths.focused .transfer:not(.related):hover{opacity:.4!important}
+#scene.traced #paths.focused .transfer:not(.related):hover .stream{stroke-width:2.5px}
+#scene #follow:has(.failure){bottom:24px}
+@container(min-width:760px) and (max-width:950px){#scene #follow:has(.failure){left:56%}}

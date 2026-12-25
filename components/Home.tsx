@@ -107,7 +107,7 @@ export function Home({ zh, preloadArticle, ...motion }: MotionProps & { zh: bool
         <Frontispiece zh={zh} paused={motion.paused} visible={!reading} />
         {!reading && <MotionButton zh={zh} {...motion} />}
         <a className="edition" href={articleHash(selected)} inert={!reading} tabIndex={-1}
-          aria-label={zh ? '阅读英文原文' : 'Open the selected essay'} onPointerEnter={() => preloadArticle(selected)}>
+          aria-label={zh ? selected.titleZh : selected.title} onPointerEnter={() => preloadArticle(selected)}>
           {essays.map((post, index) => (
             <img key={post.id} className="book" src={post.cover} width={960} height={1296} alt=""
               data-depth={(index - active + essays.length) % essays.length} />
@@ -119,7 +119,7 @@ export function Home({ zh, preloadArticle, ...motion }: MotionProps & { zh: bool
       <h2 data-enter>{zh ? '精选文章' : <>Selected <i>writing</i></>}</h2>
       <div className="essays">
         {essays.map((post, index) => <a key={post.id} href={articleHash(post)} data-enter
-          data-active={post.id === selected.id}
+          data-active={post.id === selected.id} data-entry={post.id}
           onPointerEnter={() => { setActive(index); preloadArticle(post) }}
           onFocus={() => { setActive(index); preloadArticle(post) }}>
           <img className="book" src={post.cover} width={960} height={1296} alt="" />
@@ -127,7 +127,7 @@ export function Home({ zh, preloadArticle, ...motion }: MotionProps & { zh: bool
             <h3>{zh ? post.titleZh : post.id === 1 ? 'Modeling Oil Blends' : post.title}</h3>
             <div className="essay-meta">
               <time>{zh ? post.dateZh : post.date}</time>
-              {'interactive' in post ? <span>{zh ? '英文交互图谱' : post.category}</span> : zh && <span>英文原文</span>}
+              {'interactive' in post ? <span>{zh ? post.categoryZh : post.category}</span> : zh && <span>英文原文</span>}
             </div>
             <p>{zh ? post.summaryZh : post.summary}</p>
           </div>
